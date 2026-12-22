@@ -611,6 +611,51 @@ ${String(M.url||"")}`),ge("File CSV berhasil dibuat di Google Drive.")}catch(M){
 }
 </style>
 
+<style id="simpeq-patch-18-typography">
+/* PATCH 18 — PENYEMPURNAAN TIPOGRAFI MOBILE (semua role, frontend only) */
+@media (max-width: 640px) {
+  /* Teks utilitas kecil: naikkan batas keterbacaan, tanpa mengubah ukuran desktop. */
+  .text-xs,
+  .text-\\[11px\\],
+  .text-\\[11\\.5px\\],
+  .text-\\[12px\\],
+  .text-\\[12\\.5px\\] {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Label, keterangan, dan teks pendamping tidak terlalu rapat. */
+  .text-\\[13px\\],
+  .text-\\[13\\.5px\\] {
+    font-size: 13.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Kontrol input nyaman disentuh dan menghindari zoom otomatis iOS. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Tombol aksi tabel tetap ringkas, tetapi teksnya tidak sekecil versi lama. */
+  .simpeq-action-buttons > button {
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Tabel tetap padat, namun teks isi dan identitas santri terbaca. */
+  table {
+    font-size: 13px;
+  }
+  table th,
+  table td {
+    line-height: 1.45;
+  }
+}
+
+</style>
 </head>
   <body class="bg-canvas text-ink antialiased">
     <div id="root"></div>
