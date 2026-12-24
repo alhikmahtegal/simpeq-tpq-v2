@@ -631,9 +631,9 @@ h("button",{type:"button",onClick:()=>{setPickItem(it);setPickNote("");setPickSt
 
 m==="KEPALA_SEKOLAH"&&h(ba,{title:"Tambah Catatan Review (Manual)",children:h("form",{onSubmit:V,className:"space-y-3 text-sm",children:[
 h("div",{className:"grid sm:grid-cols-3 gap-3",children:[
-h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Jenis Review"}),h("select",{value:p,onChange:X=>Q(X.target.value),className:"w-full min-h-[40px] border border-border-strong rounded-[10px] px-3 py-2 bg-white focus:border-brand-accent focus:outline-none"},[h("option",{value:"MINGGUAN",children:"Mingguan"}),h("option",{value:"PENGAJUAN_UJIAN",children:"Pengajuan Ujian"})])]}),
+h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Jenis Review"}),h("select",{value:p,onChange:X=>Q(X.target.value),className:"w-full min-h-[40px] border border-border-strong rounded-[10px] px-3 py-2 bg-white focus:border-brand-accent focus:outline-none",children:[h("option",{value:"MINGGUAN",children:"Mingguan"},"MINGGUAN"),h("option",{value:"PENGAJUAN_UJIAN",children:"Pengajuan Ujian"},"PENGAJUAN_UJIAN")]})]}),
 h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Periode (YYYY-MM)"}),h("input",{value:H,onChange:X=>j(X.target.value),className:"w-full min-h-[40px] border border-border-strong rounded-[10px] px-3 py-2 font-mono focus:border-brand-accent focus:outline-none"})]}),
-h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Minggu (1–5)"}),h("select",{value:mg,onChange:X=>setMg(X.target.value),disabled:p!=="MINGGUAN",className:"w-full min-h-[40px] border border-border-strong rounded-[10px] px-3 py-2 bg-white focus:border-brand-accent focus:outline-none disabled:opacity-55"},[1,2,3,4,5].map(wNo=>h("option",{value:String(wNo),children:"Minggu "+wNo},wNo)))]})
+h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Minggu (1–5)"}),h("select",{value:mg,onChange:X=>setMg(X.target.value),disabled:p!=="MINGGUAN",className:"w-full min-h-[40px] border border-border-strong rounded-[10px] px-3 py-2 bg-white focus:border-brand-accent focus:outline-none disabled:opacity-55",children:[1,2,3,4,5].map(wNo=>h("option",{value:String(wNo),children:"Minggu "+wNo},wNo))})]})
 ]}),
 h("div",{className:"grid sm:grid-cols-2 gap-3",children:[
 h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"ID Santri (opsional)"}),h("input",{value:z,onChange:X=>_(X.target.value),className:"w-full min-h-[40px] border border-border-strong rounded-[10px] px-3 py-2 font-mono focus:border-brand-accent focus:outline-none"})]}),
@@ -641,7 +641,7 @@ h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 
 ]}),
 h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Catatan Kepala Sekolah *"}),h("textarea",{value:I,onChange:X=>re(X.target.value),rows:3,required:!0,className:"w-full border border-border-strong rounded-[10px] px-3 py-2 focus:border-brand-accent focus:outline-none"})]}),
 U&&h(fn,{message:U,isError:!0}),
-h("button",{disabled:He,className:"px-4 py-2.5 rounded-[10px] bg-brand text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-55"},He?"Menyimpan...":"Simpan Review")
+h("button",{disabled:He,className:"px-4 py-2.5 rounded-[10px] bg-brand text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-55",children:He?"Menyimpan...":"Simpan Review"})
 ]})}),
 
 h("div",{className:"space-y-2",children:[
@@ -669,7 +669,7 @@ h("div",{children:[h("strong",{children:"Capaian: "}),fmtCap(pickItem)," · ",h(
 pickItem.catatanManual?h("div",{children:[h("strong",{children:"Kendala Guru: "}),pickItem.catatanManual]}):null
 ]}),
 h("p",{className:"text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-[9px] p-2.5",children:"Setelah review ini disimpan, input capaian mingguan santri pada periode dan minggu tersebut akan terkunci dan tidak dapat diubah lagi oleh guru."}),
-h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Status Tindak Lanjut"}),h("select",{value:pickStatus,onChange:ev=>setPickStatus(ev.target.value),className:"w-full min-h-[38px] border border-border-strong rounded-[9px] px-3 py-1.5 bg-white text-xs"},[h("option",{value:"BELUM_DITINDAKLANJUTI",children:"Belum Ditindaklanjuti"}),h("option",{value:"DALAM_PROSES",children:"Dalam Proses"}),h("option",{value:"SELESAI",children:"Selesai"})])]}),
+h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Status Tindak Lanjut"}),h("select",{value:pickStatus,onChange:ev=>setPickStatus(ev.target.value),className:"w-full min-h-[38px] border border-border-strong rounded-[9px] px-3 py-1.5 bg-white text-xs",children:[h("option",{value:"BELUM_DITINDAKLANJUTI",children:"Belum Ditindaklanjuti"},"BELUM_DITINDAKLANJUTI"),h("option",{value:"DALAM_PROSES",children:"Dalam Proses"},"DALAM_PROSES"),h("option",{value:"SELESAI",children:"Selesai"},"SELESAI")]})]}),
 h("div",{children:[h("label",{className:"block text-xs font-semibold text-ink-2 mb-1",children:"Catatan Kepala Sekolah *"}),h("textarea",{value:pickNote,onChange:ev=>setPickNote(ev.target.value),rows:4,placeholder:"Tulis evaluasi atau arahan Kepala Sekolah...",className:"w-full border border-border-strong rounded-[10px] px-3 py-2 text-sm focus:border-brand-accent focus:outline-none"})]}),
 pickErr&&h(fn,{message:pickErr,isError:!0})
 ]})}),
