@@ -621,6 +621,15 @@ ${String(M.url||"")}`),ge("File CSV berhasil dibuat di Google Drive.")}catch(M){
   }
 }
 
+
+/* PATCH 22.15 REVISI: zebra hanya pada urutan santri genap. */
+.simpeq-input-capaian-table tbody tr:nth-child(even) > td {
+  background-color: #f1f6f4 !important;
+}
+.simpeq-input-capaian-table tbody tr:nth-child(odd) > td {
+  background-color: #ffffff !important;
+}
+
 /* PATCH 10: tombol aksi satu baris dan proporsional di layar HP */
 .simpeq-action-buttons {
   display: inline-flex !important;
